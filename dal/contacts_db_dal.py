@@ -1,18 +1,21 @@
-import sqlite3
+from dal.db_dal import DbDaoABC
+from dal.abstract_contacts import ContactsABC
 
-def get_db_connection():
-    return sqlite3.connect("address_book.db")
 
-def retrieve_contacts():
-    sql = "select name, contact from contacts"
-    conn = get_db_connection()
-    cursor = conn.execute(sql)
-    result = {
-        "contacts": []
-    }
+class ContactsDbDao(DbDaoABC, ContactsABC):
 
-    for row in cursor:
-        result.get("contacts").append({
-            "name": row[0],
-            "contact_number": row[1]
-        })
+    def retrieve_contacts(self):
+        sql = "SELECT name, contact_number FROM contacts;"
+        result = {
+            "contacts": []
+        }
+
+        for row in self.execute_select(sql):
+            result.get("contacts").append({
+                "name": row[0],
+                "contact_number": row[1]
+            })
+        return result 
+    
+    def search_contact(self, keyword):
+        raise Exception("Not Implemented")

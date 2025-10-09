@@ -1,5 +1,4 @@
-from controller.address_books import display_contacts
-from dal.contacts_db_dal import retrieve_contacts
+from controller.address_books import Contacts
 
-# display_contacts()
-retrieve_contacts()
+Contacts("json").display_contacts()
+# Contacts("json").search_contact("Linda")
