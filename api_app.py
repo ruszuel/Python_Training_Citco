@@ -1,21 +1,8 @@
 from fastapi import FastAPI
 from domain.item import Item
+from controller.address_book_api import router as address_book_router
 
 app = FastAPI()
+app.include_router(address_book_router)
 
-@app.put("/item")
-def add_item(item:Item):
-    return "Item Added"
-
-@app.post("/item")
-def update_item():
-    return "Item Updated"
-
-@app.get("/item")
-def get_item():
-    return "Sample Item"
-
-@app.delete("/item")
-def delete_item():
-    return "Item deleted"
 
